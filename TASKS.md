@@ -1,0 +1,31 @@
+# TASKS — twitter-x-ai-cli-mcp
+
+Журнал статуса. Изменения кода — в `CHANGELOG.md`, план — в `docs/roadmap.md`.
+
+## Состояние на 2026-10-05
+
+- Репо `stufently/twitter-x-ai-cli-mcp` переведён в **private**, клон —
+  `~/github/twitter-x-ai-cli-mcp`. Кода нет, только документы.
+- Ежедневное напоминание об этом проекте живёт в ChatGPT (scheduled task
+  «Twitter X AI CLI MCP»); ChatGPT не знает о прогрессе и каждый день
+  предлагает шаг «с нуля». Источник плана теперь — этот репо.
+
+## Следующая сессия — с чего начать
+
+- [ ] **Шаг 0 — ресерч (обязателен до кода).** По `SPEC.md` §21: сверить с
+  docs.x.com эндпоинты, scopes, OAuth 2.0 PKCE, rate limits, media upload, DM,
+  текущие тарифы/ограничения доступа; текущую stable-версию MCP Python SDK и
+  его API (FastMCP/v2), свежие версии Python/httpx/typer/pydantic. Записать в
+  `docs/research/x-api-surface.md` с URL и датой. Пройтись по аналогам из
+  `docs/research/landscape.md`.
+- [ ] Решить по результату ресерча, что из `SPEC.md` неверно, и поправить SPEC.
+- [ ] Шаги 1–4 из `docs/roadmap.md` (каркас, конфиг, ошибки, HTTP-клиент).
+
+## Открытые вопросы владельцу
+
+- [ ] **Session-based / cookie-бэкенды** (Twikit, tweetkit-x): SPEC §17 их
+  запрещает, ChatGPT позже предлагал. Остаёмся только на официальном API?
+- [ ] **Доступ к X API:** есть ли developer-аккаунт / приложение (Client ID) и
+  какой тариф — от этого зависит, что можно проверить живьём (search all, DM).
+- [ ] **Публичность:** когда открывать репо и публиковать на PyPI (SEO-план
+  из SPEC §16 рассчитан на публичный репо).
