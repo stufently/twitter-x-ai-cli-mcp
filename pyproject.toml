@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "twitter-x-ai-cli-mcp"
+version = "0.1.0"
+description = "Twitter / X CLI and MCP server for AI agents (Claude Code, Codex, Cursor) over the official X API v2"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "twitter-x-ai-cli-mcp contributors" }]
+keywords = [
+  "twitter", "x", "x-api", "twitter-api", "cli", "mcp", "mcp-server",
+  "model-context-protocol", "claude-code", "codex", "cursor", "ai-agents",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Communications",
+  "Typing :: Typed",
+]
+dependencies = [
+  "httpx>=0.28,<1",
+  "keyring>=25,<26",
+  "mcp>=2.3,<3",
+  "platformdirs>=4.5,<5",
+  "pydantic>=2.12,<3",
+  "rich>=14,<16",
+  "typer>=0.20,<1",
+]
+
+[project.urls]
+Homepage = "https://github.com/stufently/twitter-x-ai-cli-mcp"
+Issues = "https://github.com/stufently/twitter-x-ai-cli-mcp/issues"
+
+[project.scripts]
+twitter-x-ai-cli-mcp = "twitter_x_ai_cli_mcp.cli.app:main"
+x-ai = "twitter_x_ai_cli_mcp.cli.app:main"
+twitter-ai = "twitter_x_ai_cli_mcp.cli.app:main"
+
+[dependency-groups]
+dev = [
+  "mypy>=2.4,<3",
+  "pytest>=9.1,<10",
+  "pytest-asyncio>=1.4,<2",
+  "respx>=0.23,<1",
+  "ruff>=0.16,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/twitter_x_ai_cli_mcp"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: hits the real X API; runs only with X_RUN_LIVE_TESTS=1"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "S", "ASYNC"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+packages = ["twitter_x_ai_cli_mcp"]
+
+[[tool.mypy.overrides]]
+module = ["keyring", "keyring.*"]
+ignore_missing_imports = true
