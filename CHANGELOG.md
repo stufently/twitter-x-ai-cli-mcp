@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-29
+
+- Restore `--help` and `--version` for the packaged CLI entry points.
+- Update the transitive `opentelemetry-api` dependency to 1.45.2.
+
 ## 2026-10-05 (2)
 
 - Project skeleton: `pyproject.toml` (hatchling, entry points `x-ai`,
