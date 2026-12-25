@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25
+
+- Security: the `Dockerfile.dev` image defaults to UID 1000 instead of root.
+  `make` targets already pass `--user`, so they are unchanged.
+
 ## 2026-11-29
 
 - Restore `--help` and `--version` for the packaged CLI entry points.
