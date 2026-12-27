@@ -8,6 +8,7 @@ import hmac
 import secrets
 from dataclasses import dataclass
 
+
 @dataclass(frozen=True)
 class PkcePair:
     verifier: str

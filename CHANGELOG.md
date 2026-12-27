@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27
+
+- Add the missing `exceptions` module: `config` and `ids` import it, so importing
+  either one failed. Both modules are now covered by tests.
+
 ## 2026-12-25
 
 - Security: the `Dockerfile.dev` image defaults to UID 1000 instead of root.

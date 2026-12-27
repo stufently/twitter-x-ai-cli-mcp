@@ -40,7 +40,7 @@ class Settings:
     redirect_uri: str = DEFAULT_REDIRECT_URI
     api_base: str = DEFAULT_API_BASE
     authorize_url: str = DEFAULT_AUTHORIZE_URL
-    token_store: str = "auto"  # auto | keyring | file
+    token_store: str = "auto"  # noqa: S105 - auto | keyring | file
     timeout: float = 30.0
     config_dir: Path = field(default_factory=config_dir)
 
@@ -49,9 +49,7 @@ class Settings:
         """File values first, then environment variables override them."""
         environ = os.environ if env is None else env
         directory = (
-            Path(environ["X_AI_CONFIG_DIR"])
-            if environ.get("X_AI_CONFIG_DIR")
-            else config_dir()
+            Path(environ["X_AI_CONFIG_DIR"]) if environ.get("X_AI_CONFIG_DIR") else config_dir()
         )
         file_values = _read_file(directory / "config.json")
         settings = cls(config_dir=directory)
